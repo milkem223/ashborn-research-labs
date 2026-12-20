@@ -4,6 +4,14 @@
 
 Independent, AI-assisted research led by Nick. **V Swarm** is our research initiative for the [Vesuvius Challenge](https://vesuviuschallenge.org/), focused on making the open-source software for scroll research more reliable, efficient and accessible on modest hardware. We are independent of the challenge organizers.
 
+## Try V Swarm
+
+**Independent testers wanted.** Start with the [evaluator guide](ADOPTION.md) and [reproduction report template](REPRODUCTION_REPORT.md). A failure or blocked run is just as valuable as a success. No raw data or endorsement requested.
+
+![Five authentic CPU workloads: original versus metadata-only discovery, with median seconds, 9.52–35.89% lower elapsed time and 96/96 exact decoded-array checks](assets/tiff-benchmark.png)
+
+[Original benchmark data](https://github.com/milkem223/v-swarm-tiff-fast-discovery/blob/69837f8f4433b66d8c8edb23686eaacae5dac1ed/benchmark_results.json) · [Chart generator](tools/make_tiff_demo.py). This visualization depicts previously published measurements, not a new run.
+
 ## Published research
 
 | Project | Demonstrated result | Reproduce |
