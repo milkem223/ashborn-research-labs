@@ -6,7 +6,7 @@ Independent, AI-assisted research led by Nick. **V Swarm** is our research initi
 
 ## Try V Swarm
 
-**Independent testers wanted.** Start with the [evaluator guide](ADOPTION.md) and [reproduction report template](REPRODUCTION_REPORT.md). A failure or blocked run is just as valuable as a success. No raw data or endorsement requested.
+**Independent testers wanted.** Start with the [evaluator guide](ADOPTION.md) and [reproduction report template](REPRODUCTION_REPORT.md). A failure or blocked run is just as valuable as a success. [Volunteer or leave feedback on issue #1](https://github.com/milkem223/ashborn-research-labs/issues/1). No raw data or endorsement requested.
 
 ![Five authentic CPU workloads: original versus metadata-only discovery, with median seconds, 9.52–35.89% lower elapsed time and 96/96 exact decoded-array checks](assets/tiff-benchmark.png)
 
