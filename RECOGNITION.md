@@ -4,11 +4,11 @@ Track verifiable community engagement, not promotional activity.
 
 | Milestone | Status | Evidence |
 |---|---|---|
-| Introduction to challenge team | Sent, project-reported | No public link |
+| Introduction to challenge team | Sent, confirmed December 20, 2026 | No public link |
 | Discord introduction | Unconfirmed | Pending confirmation |
 | Maintainer acknowledgment | Pending | — |
 | Independent external reproduction | Pending | — |
-| Upstream pull request | Pending verification | — |
+| Upstream pull request | Not verified | No matching authored PR found in upstream repository at last check |
 | Upstream acceptance | Pending | — |
 | Community adoption | Pending | — |
 | Prize award | Unconfirmed | — |
