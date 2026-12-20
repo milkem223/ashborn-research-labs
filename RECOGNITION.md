@@ -6,6 +6,7 @@ Track verifiable community engagement, not promotional activity.
 |---|---|---|
 | Introduction to challenge team | Sent, confirmed December 20, 2026 | No public link |
 | Discord introduction | Unconfirmed | Pending confirmation |
+| Discord independent-tester invitation | Posted December 20, 2026 (Nick-confirmed; message not independently inspected) | Existing Ashborn Research Labs TIFF Conversion thread in show-and-tell; [GitHub invitation](https://github.com/milkem223/ashborn-research-labs/issues/1) |
 | Maintainer acknowledgment | Pending | — |
 | Independent external reproduction | Invitation open; no external result verified | [Issue #1 — evaluator invitation](https://github.com/milkem223/ashborn-research-labs/issues/1) |
 | Upstream pull request | Not verified | No matching authored PR found in upstream repository at last check |
