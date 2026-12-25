@@ -6,7 +6,7 @@ We are looking for **one independent researcher** willing to try our published s
 
 | If you already work with… | Start with | What we need to learn |
 |---|---|---|
-| Native villa TIFF packing and scalar, paired TIFF patches | [TIFF fast discovery](#1-tiff-fast-discovery) | Does the candidate preserve output and reduce median conversion time in your actual workload? |
+| Native villa TIFF packing and scalar, paired TIFF patches | [TIFF fast discovery](#1-tiff-fast-discovery) | Can you reproduce the historical timing and exact-output checks, or evaluate the newer guarded converter separately? |
 | Local sparse Zarr ink-data preparation and a stable matching source volume | [Zarr local integrity](#2-zarr-local-integrity) | Can a verified resume identify a deliberately damaged local chunk and bounded repair restore exact data? |
 | Neither native environment | Documentation review | What is confusing or missing? No need to build the native library or download CT just to help. |
 
@@ -14,7 +14,11 @@ We are looking for **one independent researcher** willing to try our published s
 
 [Exact public evidence revision](https://github.com/milkem223/v-swarm-tiff-fast-discovery/tree/69837f8f4433b66d8c8edb23686eaacae5dac1ed). See its README for attribution, dataset terms, prerequisites, supported scalar TIFFs, source blob, and limitations. Native CPU `vc_reader` and compatible dependencies are required. Do not force a large native build on a memory-limited machine.
 
-### A. Start with the small regression check
+**Converter safety — read before running any TIFF commands below.** The pinned `candidate.py` is retained for historical benchmark reproduction only. In controlled native tests, an earlier combined candidate reported success but wrote incorrect values when image dtypes differed or a label type could not be represented by the output type. Source inspection shows that neither the pinned `candidate.py` nor the `upstream.py` baseline checks for these two cases; we have not published tests of them on either script. Both could therefore produce the same incorrect values, so agreement between the two outputs is not proof of correctness. `upstream.py`, and `candidate.py` without `--fast-discovery`, can also report completion after a failed write. How often these cases occur in natural datasets is unknown. Run the historical instructions only on disposable copies with fresh output paths, never on production data, and independently check decoded values against the source TIFFs, and check the mapping, before trusting results.
+
+For new work, read the [Mission 027 safety notes](https://github.com/milkem223/v-swarm-tiff-fast-discovery/blob/main/MISSION_027.md) and use the experimental `combined_safe.py` from its linked validated archive. Follow that archive's own reproduction instructions and verify its checksums. It refuses mixed image dtypes, unsafe label casts, mismatched image/label shapes and existing destinations, and stops if a write fails; use a fresh destination and exclusive access. Sample positions can change when annotations are added or removed. There is no concurrent-writer or crash-durability guarantee. The published fast-discovery timings do not measure this newer version.
+
+### A. Start with the small regression check (historical version)
 
 Use an already working compatible native villa Python environment and a fresh disposable checkout.
 
@@ -40,9 +44,9 @@ python benchmark.py
 
 Use fresh input and output directories; never run on important output paths. The benchmark performs sixteen complete conversions on six predetermined authentic pairs, with independent decoded-array and mapping checks. Intermediate validated run directories are removed by the harness. The benchmark may rewrite result files in the disposable checkout; retain original evidence separately. No data upload.
 
-### C. Evaluate on your own matching pairs (optional)
+### C. Replay the historical comparison on your own disposable matching pairs (optional)
 
-Use two or more scalar TIFF pairs with matching filenames under `images/` and `labels/`; do not rename or modify production inputs. If starting with nnU-Net's differently named inputs, arrange a separate compatible test copy. Use identical input, geometry, levels, workers and compression across baseline and candidate. Keep all output names fresh and distinct. The following example assumes 300³ pairs and aligned cell spacing; adjust for your data:
+For a new converter evaluation, prefer the Mission 027 experimental version above. The commands here reproduce the historical comparison only. Use two or more disposable scalar TIFF pairs with matching filenames under `images/` and `labels/`; do not rename or modify production inputs. If starting with nnU-Net's differently named inputs, arrange a separate compatible test copy. Use identical input, geometry, levels, workers and compression across baseline and candidate. Keep all output names fresh and distinct. The following example assumes 300³ pairs and aligned cell spacing; adjust for your data. Before running, independently confirm a common image dtype across all inputs, that every label dtype is safely representable by that output dtype, and matching image/label shapes. If unsure, skip the historical comparison. After each run, check the log for sample warnings or errors; an exit status of zero does not prove that every sample was written.
 
 ```sh
 python upstream.py --source /path/to/test-pairs --output baseline-new --gap 20 --chunk-size 64 --num-levels 2 --num-workers 1
